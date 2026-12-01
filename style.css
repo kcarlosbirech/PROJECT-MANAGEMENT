@@ -26,4 +26,50 @@ body {
 
 .main-content {
     padding: 30px;
+}.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #172235;
+    padding: 30px 20px;
+}
+
+.logo {
+    color: #38bdf8;
+    margin-bottom: 40px;
+}
+
+.menu-title {
+    color: #8290a5;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.sidebar nav a {
+    display: block;
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 14px;
+    border-radius: 7px;
+    margin-bottom: 8px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #263c58;
+    color: #38bdf8;
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 25px;
+    font-size: 11px;
+    color: #8290a5;
+}
+
+.main-container {
+    margin-left: 240px;
+    min-height: 100vh;
 }
