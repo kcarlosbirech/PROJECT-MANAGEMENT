@@ -163,4 +163,33 @@ p {
 
 .project-card small {
     color: #38bdf8;
+}.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    text-align: left;
+    padding: 16px 12px;
+    border-bottom: 1px solid #34445b;
+}
+
+th {
+    color: #38bdf8;
+    background: #26364d;
+}
+
+td {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+tr:hover {
+    background: #26364d;
 }
