@@ -17,9 +17,6 @@
             <a href="#dashboard" class="active">Dashboard</a>
             <a href="#projects">Projects</a>
             <a href="#tasks">My Tasks</a>
-            <a href="#team">Team Members</a>
-            <a href="#reports">Reports</a>
-            <a href="#settings">Settings</a>
         </nav>
 
         <div class="sidebar-footer">
@@ -34,140 +31,95 @@
             <p>Manage your team's work efficiently.</p>
         </header>
 
-<<<<<<< HEAD
+
         <main class="main-content" id="dashboard">
-=======
-        <main <main class="main-content" id="dashboard">
-<!-- Task Management Section -->
-<section class="task-section">
-    <h2>My Tasks</h2>
-    <p>Manage and monitor your project activities.</p>
->>>>>>> c0202254dfdef72bebf40a8b1870c8f5af6d1db2
+            <div class="welcome-section">
+                <h2>Dashboard Overview</h2>
+                <p>Welcome back! Here is your project summary.</p>
+            </div>
 
-    <div class="task-form">
-        <h3>Add New Task</h3>
+            <section class="stats-container">
+                <div class="stat-card">
+                    <p>Total Projects</p>
+                    <h2 id="totalProjects">3</h2>
+                    <span>Active projects</span>
+                </div>
 
-        <input type="text" id="taskName"
-               placeholder="Enter task name">
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">3</h2>
+                    <span>All assigned tasks</span>
+                </div>
 
-        <input type="date" id="taskDeadline">
+                <div class="stat-card">
+                    <p>Pending Tasks</p>
+                    <h2 id="pendingTasks">2</h2>
+                    <span>Tasks remaining</span>
+                </div>
 
-        <select id="taskPriority">
-            <option value="">Select Priority</option>
-            <option value="High">High</option>
-            <option value="Medium">Medium</option>
-            <option value="Low">Low</option>
-        </select>
+                <div class="stat-card">
+                    <p>Completed Tasks</p>
+                    <h2 id="completedTasks">1</h2>
+                    <span>Successfully completed</span>
+                </div>
+            </section>
 
-        <button onclick="addTask()">Add Task</button>
-    </div>
+            <section class="panel" id="projects">
+                <h2>Project Overview</h2>
+                <div class="projects-container" id="projectsContainer"></div>
+            </section>
 
-    <h3>Task List</h3>
-    <ul id="taskList"></ul>
-</section>
-    <div class="welcome-section">
-        <h2>Dashboard Overview</h2>
-        <p>Welcome back! Here is your project summary.</p>
-    </div>
+            <section class="panel" id="tasks">
+                <h2>Recent Tasks</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Task Name</th>
+                                <th scope="col">Assigned To</th>
+                                <th scope="col">Deadline</th>
+                                <th scope="col">Priority</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasksTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
 
-    <section class="stats-container">
+            <section class="panel" id="add-task">
+                <h2>Create New Task</h2>
+                <form class="task-form" id="taskForm">
+                    <div class="form-group">
+                        <label for="taskName">Task Name</label>
+                        <input type="text" id="taskName" required
+                               placeholder="Enter task name">
+                    </div>
 
-        <div class="stat-card">
-            <p>Total Projects</p>
-            <h2 id="totalProjects">3</h2>
-            <span>Active projects</span>
-        </div>
+                    <div class="form-group">
+                        <label for="assignedTo">Assigned To</label>
+                        <input type="text" id="assignedTo" required
+                               placeholder="Enter team member">
+                    </div>
 
-        <div class="stat-card">
-            <p>Total Tasks</p>
-            <h2 id="totalTasks">3</h2>
-            <span>All assigned tasks</span>
-        </div>
+                    <div class="form-group">
+                        <label for="deadline">Deadline</label>
+                        <input type="date" id="deadline" required>
+                    </div>
 
-        <div class="stat-card">
-            <p>Pending Tasks</p>
-            <h2 id="pendingTasks">2</h2>
-            <span>Tasks remaining</span>
-        </div>
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" required>
+                            <option value="">Select Priority</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
 
-        <div class="stat-card">
-            <p>Completed Tasks</p>
-            <h2 id="completedTasks">1</h2>
-            <span>Successfully completed</span>
-        </div>
-
-</section>
-
-<section class="panel" id="projects">
-
-    <h2>Project Overview</h2>
-
-    <div class="projects-container" id="projectsContainer"></div>
-
-</section>
-
-<section class="panel" id="tasks">
-
-    <h2>Recent Tasks</h2>
-
-    <div class="table-wrapper">
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Task Name</th>
-                    <th>Assigned To</th>
-                    <th>Deadline</th>
-                    <th>Priority</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-
-            <tbody id="tasksTableBody"></tbody>
-        </table>
-
-    </div>
-
-</section>
-
-<section class="panel" id="add-task">
-
-    <h2>Create New Task</h2>
-
-    <form class="task-form" id="taskForm">
-
-        <div class="form-group">
-            <label for="taskName">Task Name</label>
-            <input type="text" id="taskName" required
-                   placeholder="Enter task name">
-        </div>
-
-        <div class="form-group">
-            <label for="assignedTo">Assigned To</label>
-            <input type="text" id="assignedTo" required
-                   placeholder="Enter team member">
-        </div>
-
-        <div class="form-group">
-            <label for="deadline">Deadline</label>
-            <input type="date" id="deadline" required>
-        </div>
-
-        <div class="form-group">
-            <label for="priority">Priority</label>
-            <select id="priority" required>
-                <option value="">Select Priority</option>
-                <option value="High">High</option>
-                <option value="Medium">Medium</option>
-                <option value="Low">Low</option>
-            </select>
-        </div>
-
-        <button type="submit">Save Task</button>
-
-    </form>
-
-</section>
+                    <button type="submit">Save Task</button>
+                </form>
+            </section>
         </main>
 
     </div>
