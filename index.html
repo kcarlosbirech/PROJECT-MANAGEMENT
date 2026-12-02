@@ -34,7 +34,7 @@
             <p>Manage your team's work efficiently.</p>
         </header>
 
-        <main <main class="main-content" id="dashboard">
+        <main class="main-content" id="dashboard">
 
     <div class="welcome-section">
         <h2>Dashboard Overview</h2>
@@ -45,72 +45,39 @@
 
         <div class="stat-card">
             <p>Total Projects</p>
-            <h2>12</h2>
+            <h2 id="totalProjects">3</h2>
             <span>Active projects</span>
         </div>
 
         <div class="stat-card">
             <p>Total Tasks</p>
-            <h2>48</h2>
+            <h2 id="totalTasks">3</h2>
             <span>All assigned tasks</span>
         </div>
 
         <div class="stat-card">
             <p>Pending Tasks</p>
-            <h2>18</h2>
+            <h2 id="pendingTasks">2</h2>
             <span>Tasks remaining</span>
         </div>
 
         <div class="stat-card">
             <p>Completed Tasks</p>
-            <h2>30</h2>
+            <h2 id="completedTasks">1</h2>
             <span>Successfully completed</span>
         </div>
 
-    </section>
+</section>
 
-</main><section class="panel" id="projects">
+<section class="panel" id="projects">
 
     <h2>Project Overview</h2>
 
-    <div class="projects-container">
+    <div class="projects-container" id="projectsContainer"></div>
 
-        <div class="project-card">
-            <h3>Website Development</h3>
-            <p>Developing a modern company website.</p>
+</section>
 
-            <div class="progress">
-                <span style="width: 70%"></span>
-            </div>
-
-            <small>70% Completed</small>
-        </div>
-
-        <div class="project-card">
-            <h3>Mobile Application</h3>
-            <p>Building a mobile application.</p>
-
-            <div class="progress">
-                <span style="width: 45%"></span>
-            </div>
-
-            <small>45% Completed</small>
-        </div>
-
-        <div class="project-card">
-            <h3>Database Management</h3>
-            <p>Managing project database records.</p>
-
-            <div class="progress">
-                <span style="width: 85%"></span>
-            </div>
-
-            <small>85% Completed</small>
-        </div>
-
-    </div>
-
-</section><section class="panel" id="tasks">
+<section class="panel" id="tasks">
 
     <h2>Recent Tasks</h2>
 
@@ -127,61 +94,39 @@
                 </tr>
             </thead>
 
-            <tbody>
-                <tr>
-                    <td>Design Website</td>
-                    <td>John</td>
-                    <td>2026-12-10</td>
-                    <td>High</td>
-                    <td>Pending</td>
-                </tr>
-
-                <tr>
-                    <td>Create Database</td>
-                    <td>Mary</td>
-                    <td>2026-12-12</td>
-                    <td>Medium</td>
-                    <td>In Progress</td>
-                </tr>
-
-                <tr>
-                    <td>Test Application</td>
-                    <td>David</td>
-                    <td>2026-12-15</td>
-                    <td>Low</td>
-                    <td>Completed</td>
-                </tr>
-            </tbody>
+            <tbody id="tasksTableBody"></tbody>
         </table>
 
     </div>
 
-</section><section class="panel" id="add-task">
+</section>
+
+<section class="panel" id="add-task">
 
     <h2>Create New Task</h2>
 
-    <form class="task-form" onsubmit="return false;">
+    <form class="task-form" id="taskForm">
 
         <div class="form-group">
             <label for="taskName">Task Name</label>
-            <input type="text" id="taskName"
+            <input type="text" id="taskName" required
                    placeholder="Enter task name">
         </div>
 
         <div class="form-group">
             <label for="assignedTo">Assigned To</label>
-            <input type="text" id="assignedTo"
+            <input type="text" id="assignedTo" required
                    placeholder="Enter team member">
         </div>
 
         <div class="form-group">
             <label for="deadline">Deadline</label>
-            <input type="date" id="deadline">
+            <input type="date" id="deadline" required>
         </div>
 
         <div class="form-group">
             <label for="priority">Priority</label>
-            <select id="priority">
+            <select id="priority" required>
                 <option value="">Select Priority</option>
                 <option value="High">High</option>
                 <option value="Medium">Medium</option>

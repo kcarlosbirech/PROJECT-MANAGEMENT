@@ -1,0 +1,119 @@
+TeamTaskManager JavaScript variable guide
+=========================================
+
+PROJECT DATA
+------------
+projectData (const array of objects)
+  Holds the project's starting display data. An array groups multiple projects
+  and makes them easy to render; each project is an object because its name,
+  description, and progress belong together.
+
+project.name (string)
+  Human-readable project title; strings support labels and display text.
+project.description (string)
+  Human-readable project summary; strings are appropriate for descriptive text.
+project.progress (number)
+  Completion percentage; a number supports percentage styling and numeric
+  reporting.
+
+TASK DATA
+---------
+taskData (const array of objects)
+  Holds task records for the page session. The array reference stays constant
+  while its contents can be updated with push(); an array groups tasks and
+  each object keeps the fields for one task together.
+task.name (string)
+  Task title shown in the task list.
+task.assignedTo (string)
+  Team member's display name; this is text, not an account identifier.
+task.deadline (string)
+  Date input values use the YYYY-MM-DD string format, which can be displayed
+  directly and submitted from an HTML date input.
+task.priority (string)
+  The selected priority label (High, Medium, or Low).
+task.status (string)
+  The task state label; strings match the labels displayed in the table.
+
+DOM ELEMENT REFERENCES
+----------------------
+projectContainer (Element)
+  Reference to the container where project cards are rendered.
+tasksTableBody (Element)
+  Reference to the table body where task rows are rendered.
+taskForm (Element)
+  Reference to the task form, used to receive submissions and reset its fields.
+taskNameInput (Element)
+  Reference to the task-name input so its value and validation can be read.
+assignedToInput (Element)
+  Reference to the assignee input so its value and validation can be read.
+deadlineInput (Element)
+  Reference to the date input so its selected date can be read.
+priorityInput (Element)
+  Reference to the priority selector so its selected label can be read.
+totalProjectsElement (Element)
+  Reference to the dashboard's total-projects display.
+totalTasksElement (Element)
+  Reference to the dashboard's total-tasks display.
+pendingTasksElement (Element)
+  Reference to the dashboard's remaining-tasks display.
+completedTasksElement (Element)
+  Reference to the dashboard's completed-tasks display.
+Element references are stored as DOM objects rather than strings so the script
+can update the actual page elements.
+
+RENDERING AND DISPLAY
+
+project (object, renderProjects loop variable)
+  The current project record being converted into a project card.
+projectCard (Element)
+  A DOM article containing one project's displayed information.
+projectTitle (Element)
+  A DOM heading for the project's name.
+projectDescription (Element)
+  A DOM paragraph for the project's description.
+progressTrack (Element)
+  A DOM container that visually represents the project's progress.
+progressBar (Element)
+  A DOM element whose width is set from the numeric progress percentage.
+progressLabel (Element)
+  A DOM element showing the progress percentage as readable text.
+
+task (object, renderTasks loop variable)
+  The current task record being converted into a table row.
+taskRow (Element)
+  A DOM table row containing the fields for one task.
+value (string, renderTasks loop variable)
+  One task field at a time; it is a string because task fields are display text.
+tableCell (Element)
+  A DOM table cell used to display one task field.
+
+STATISTICS
+----------
+completedTaskCount (number)
+  Number of tasks marked Completed. A number is needed for counting and
+  arithmetic; the dashboard converts it to display text when assigning it.
+task (object, updateStatistics filter callback parameter)
+  The task currently checked to determine whether it is completed.
+
+TASK FORM SUBMISSION
+--------------------
+event (Event, handleTaskSubmit parameter)
+  The browser's form-submit event, which is an Event object so default form
+  navigation can be prevented.
+taskName (string)
+  Trimmed task title from the input; string because it is user-entered text.
+assignedTo (string)
+  Trimmed assignee name from the input; string because it is user-entered text.
+invalidInput (Element)
+  The input that needs validation feedback; an element reference allows the
+  browser to display the validation message on the correct field.
+
+LOGIN VARIABLES
+---------------
+There are no login variables because this project currently has no login form
+or authentication behavior. Do not collect or store passwords in this
+front-end dashboard. If login is added later, credentials should be handled by
+a properly designed authentication service, not kept in client-side variables.
+
+The project and task arrays are in-memory sample data. New tasks appear in the
+current page session and are not saved after reloading the page.
