@@ -107,4 +107,12 @@ assignedTo (string)
 invalidInput (Element)
   The input that needs validation feedback; an element reference allows the
   browser to display the validation message on the correct field.
+LOGIN VARIABLES
+---------------
+There are no login variables because this project currently has no login form
+or authentication behavior. Do not collect or store passwords in this
+front-end dashboard. If login is added later, credentials should be handled by
+a properly designed authentication service, not kept in client-side variables.
 
+The project and task arrays are in-memory sample data. New tasks appear in the
+current page session and are not saved after reloading the page.
